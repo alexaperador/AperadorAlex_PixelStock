@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Plataforma;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Producte extends Model
 {
@@ -14,6 +15,7 @@ class Producte extends Model
         'nom',
         'plataforma',
         'preu_venda',
+        'categoria_id',
         'timestamp',
     ];
 
@@ -23,5 +25,10 @@ class Producte extends Model
             'plataforma' => Plataforma::class,
             'preu_venda' => 'decimal:2',
         ];
+    }
+
+    public function categoria(): BelongsTo
+    {
+        return $this->belongsTo(Categoria::class);
     }
 }
